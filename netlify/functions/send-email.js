@@ -56,13 +56,12 @@ function sendMMLead({ name, phone, email, ip, urlPrivacy }) {
         const payload = {
             telefono,
             ip: ip || '0.0.0.0',
-            urlPrivacy: urlPrivacy || 'https://semplicom.com/privacy.html',
+            urlPrivacy: urlPrivacy || 'https://semplicom.com/offerte-luce-gas-mm/',
             tipoCliente: '6made3_lead',
             skipDeduplica: true,
-            consensi: {
-                informativaPrivacy: { consenso: true },
-                condizioniGenerali: { consenso: true },
-                comunicazioniPreventivi: { consenso: true },
+            privacy: {
+                informativaPrivacy: { consenso: true, hash: null },
+                condizioniGenerali: { consenso: true, hash: null },
             },
         };
         if (parts.length >= 2) { payload.nome = parts[0]; payload.cognome = parts.slice(1).join(' '); }
@@ -115,10 +114,9 @@ function sendEnergiaAutomaticaLead({ name, phone, email, ip, urlPrivacy }) {
             urlPrivacy: urlPrivacy || 'https://semplicom.com/energia-automatica/',
             tipoCliente: '6made4_lead',
             skipDeduplica: true,
-            consensi: {
-                informativaPrivacy: { consenso: true },
-                condizioniGenerali: { consenso: true },
-                comunicazioniPreventivi: { consenso: true },
+            privacy: {
+                informativaPrivacy: { consenso: true, hash: null },
+                condizioniGenerali: { consenso: true, hash: null },
             },
         };
         if (parts.length >= 2) { payload.nome = parts[0]; payload.cognome = parts.slice(1).join(' '); }
@@ -168,13 +166,12 @@ function sendEdisonLead({ name, phone, email, ip, urlPrivacy }) {
         const payload = {
             telefono,
             ip: ip || '0.0.0.0',
-            urlPrivacy: urlPrivacy || 'https://semplicom.com/privacy.html',
+            urlPrivacy: urlPrivacy || 'https://semplicom.com/migliori-offerte-luce-gas/',
             tipoCliente: '6made_lead',
             skipDeduplica: true,
-            consensi: {
-                informativaPrivacy: { consenso: true },
-                condizioniGenerali: { consenso: true },
-                comunicazioniPreventivi: { consenso: true },
+            privacy: {
+                informativaPrivacy: { consenso: true, hash: null },
+                condizioniGenerali: { consenso: true, hash: null },
             },
         };
         if (parts.length >= 2) { payload.nome = parts[0]; payload.cognome = parts.slice(1).join(' '); }
