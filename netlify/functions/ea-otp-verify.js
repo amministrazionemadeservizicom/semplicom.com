@@ -33,7 +33,7 @@ exports.handler = async (event) => {
   let body;
   try { body = JSON.parse(event.body || '{}'); } catch (e) { body = {}; }
 
-  const { email, otp, token, nome, cognome, telefono } = body;
+  const { email, otp, token, nome, cognome, telefono, ip: clientIp } = body;
 
   if (!email || !otp || !token) {
     return { statusCode: 400, headers: CORS, body: JSON.stringify({ error: 'Dati mancanti' }) };
@@ -50,17 +50,16 @@ exports.handler = async (event) => {
 
   const payload = JSON.stringify({
     telefono: tel,
-    ip: '0.0.0.0',
+    ip: clientIp || '0.0.0.0',
     urlPrivacy: 'https://semplicom.com/ea-otp/',
     tipoCliente: '6made4_lead',
     skipDeduplica: true,
     nome: nome || '',
     cognome: cognome || '',
     email: email.trim(),
-    consensi: {
-      informativaPrivacy: { consenso: true },
-      condizioniGenerali: { consenso: true },
-      comunicazioniPreventivi: { consenso: true },
+    privacy: {
+      informativaPrivacy: { consenso: true, hash: null },
+      condizioniGenerali: { consenso: true, hash: null },
     },
   });
 

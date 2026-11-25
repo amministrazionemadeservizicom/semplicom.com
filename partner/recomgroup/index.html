@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Migliori Offerte Luce e Gas 2026 | RECOM</title>
+    <meta name="description" content="Confronta gratuitamente le migliori offerte luce e gas del mercato libero. Un consulente RECOM ti aiuta a risparmiare sulla bolletta, senza impegno.">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f1f3d; background: #fff; }
+
+        /* COLORS */
+        :root {
+            --navy: #1a3a6b;
+            --navy-dark: #0f2347;
+            --red: #c13b2a;
+            --gold: #d4a020;
+            --light: #f4f7fc;
+        }
+
+        /* HEADER */
+        .header {
+            background: #fff;
+            border-bottom: 3px solid var(--gold);
+            padding: 14px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+        }
+        .logo-svg { height: 52px; width: auto; }
+        .header-cta { display: flex; align-items: center; gap: 16px; }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, #1e4a8a 100%);
+            color: white;
+            padding: 72px 24px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--red), var(--gold), var(--red));
+        }
+        .hero h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); font-weight: 800; line-height: 1.2; margin-bottom: 18px; }
+        .hero h1 em { font-style: normal; color: var(--gold); }
+        .hero p { font-size: 1.1rem; opacity: 0.9; max-width: 580px; margin: 0 auto 36px; line-height: 1.65; }
+        .hero-badges { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        .badge {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 999px;
+            padding: 7px 18px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .badge.gold { background: var(--gold); border-color: var(--gold); color: #fff; }
+
+        /* FORM SECTION */
+        .form-section { background: var(--light); padding: 56px 24px; }
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 48px rgba(26,58,107,0.13);
+            border-top: 4px solid var(--navy);
+            padding: 40px 36px;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+        .form-card h2 { font-size: 1.35rem; font-weight: 800; color: var(--navy-dark); text-align: center; margin-bottom: 6px; }
+        .form-card .subtitle { color: #6b7280; font-size: 0.95rem; text-align: center; margin-bottom: 28px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .form-fields { display: flex; flex-direction: column; gap: 14px; }
+        .field label { display: block; font-size: 0.85rem; font-weight: 600; color: #374151; margin-bottom: 5px; }
+        .field input {
+            width: 100%; padding: 12px 14px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 10px; font-size: 0.95rem;
+            outline: none; transition: border-color .2s, box-shadow .2s;
+        }
+        .field input:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(26,58,107,0.1); }
+        .privacy-box {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .privacy-box input[type="checkbox"] { margin-top: 3px; flex-shrink: 0; accent-color: var(--navy); width: 16px; height: 16px; cursor: pointer; }
+        .privacy-box label { font-size: 0.82rem; color: #374151; line-height: 1.55; cursor: pointer; }
+        .privacy-box label a { color: var(--navy); font-weight: 600; }
+        .error-box { display: none; background: #fef2f2; border: 1px solid #fca5a5; border-radius: 8px; padding: 10px 14px; font-size: 0.875rem; color: #b91c1c; }
+        .submit-btn {
+            width: 100%; padding: 15px;
+            background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+            color: white; border: none; border-radius: 12px;
+            font-size: 1.05rem; font-weight: 700; cursor: pointer;
+            transition: opacity .2s; letter-spacing: 0.3px;
+        }
+        .submit-btn:hover { opacity: 0.9; }
+        .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .form-note { font-size: 0.75rem; color: #9ca3af; text-align: center; }
+
+        /* SUCCESS */
+        .success-wrap { display: none; text-align: center; padding: 24px 0; }
+        .success-icon { width: 72px; height: 72px; background: #dcfce7; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+        .success-wrap h3 { font-size: 1.3rem; font-weight: 800; color: var(--navy-dark); margin-bottom: 10px; }
+        .success-wrap p { color: #6b7280; line-height: 1.6; }
+
+        /* NUMBERS BAR */
+        .numbers { background: var(--navy-dark); color: white; padding: 40px 24px; }
+        .numbers-inner { max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: center; }
+        .num-val { font-size: 2rem; font-weight: 800; color: var(--gold); }
+        .num-label { font-size: 0.85rem; opacity: 0.8; margin-top: 4px; }
+
+        /* BENEFITS */
+        .benefits { padding: 72px 24px; }
+        .benefits-inner { max-width: 860px; margin: 0 auto; }
+        .section-title { font-size: 1.7rem; font-weight: 800; color: var(--navy-dark); text-align: center; margin-bottom: 8px; }
+        .section-sub { color: #6b7280; text-align: center; margin-bottom: 48px; font-size: 1rem; }
+        .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+        .benefit-card {
+            border: 1.5px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 28px 24px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .benefit-card:hover { border-color: var(--navy); box-shadow: 0 4px 20px rgba(26,58,107,0.1); }
+        .benefit-icon {
+            width: 52px; height: 52px;
+            background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 18px;
+        }
+        .benefit-card h3 { font-size: 1rem; font-weight: 700; color: var(--navy-dark); margin-bottom: 8px; }
+        .benefit-card p { font-size: 0.9rem; color: #6b7280; line-height: 1.65; }
+
+        /* STEPS */
+        .how { background: var(--light); padding: 72px 24px; }
+        .how-inner { max-width: 680px; margin: 0 auto; }
+        .steps { display: flex; flex-direction: column; gap: 0; }
+        .step { display: flex; gap: 20px; align-items: flex-start; padding-bottom: 32px; position: relative; }
+        .step:not(:last-child)::before {
+            content: '';
+            position: absolute;
+            left: 18px; top: 44px;
+            width: 2px; bottom: 0;
+            background: linear-gradient(to bottom, var(--navy), transparent);
+        }
+        .step-num {
+            width: 38px; height: 38px; flex-shrink: 0;
+            background: var(--navy); color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 1rem;
+        }
+        .step-text h4 { font-size: 1.05rem; font-weight: 700; color: var(--navy-dark); margin-bottom: 6px; }
+        .step-text p { font-size: 0.9rem; color: #6b7280; line-height: 1.65; }
+
+        /* CTA BOTTOM */
+        .cta-bottom {
+            background: linear-gradient(135deg, var(--red) 0%, #a02a1a 100%);
+            color: white; padding: 64px 24px; text-align: center;
+        }
+        .cta-bottom h2 { font-size: 1.7rem; font-weight: 800; margin-bottom: 12px; }
+        .cta-bottom p { opacity: 0.9; margin-bottom: 32px; font-size: 1rem; max-width: 500px; margin-left: auto; margin-right: auto; margin-bottom: 32px; }
+        .wa-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: #25d366; color: white; text-decoration: none;
+            font-weight: 700; font-size: 1.1rem; padding: 16px 32px;
+            border-radius: 14px; transition: background .2s;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        .wa-btn:hover { background: #1ebe57; }
+
+        /* FOOTER */
+        footer { background: var(--navy-dark); color: rgba(255,255,255,0.6); padding: 32px 24px; text-align: center; font-size: 0.85rem; }
+        footer a { color: rgba(255,255,255,0.6); text-decoration: underline; }
+        .footer-logo { margin-bottom: 16px; }
+
+        /* WHATSAPP STICKY */
+        .wa-sticky { position: fixed; bottom: 24px; right: 24px; z-index: 100; }
+        .wa-sticky a {
+            display: flex; align-items: center; justify-content: center;
+            width: 58px; height: 58px; background: #25d366;
+            border-radius: 50%; box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+            transition: transform .2s;
+        }
+        .wa-sticky a:hover { transform: scale(1.08); }
+
+        @media (max-width: 560px) {
+            .form-card { padding: 28px 18px; }
+            .form-row { grid-template-columns: 1fr; }
+            .hero { padding: 52px 16px 44px; }
+            .numbers-inner { grid-template-columns: 1fr; }
+            .header { padding: 12px 16px; }
+            .header-cta a span { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <svg class="logo-svg" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(4,6)">
+            <polygon points="0,40 12,40 28,0 16,0" fill="#c13b2a"/>
+            <polygon points="14,40 24,40 40,0 30,0" fill="#1a3a6b"/>
+            <polygon points="0,48 40,48 40,42 0,42" fill="#d4a020"/>
+            <polygon points="0,56 40,56 40,50 0,50" fill="#d4a020" opacity="0.6"/>
+        </g>
+        <text x="56" y="42" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="30" font-weight="800" fill="#1a3a6b" letter-spacing="1">RECOM</text>
+    </svg>
+    <div class="header-cta"></div>
+</header>
+
+<section class="hero">
+    <h1>Risparmia fino al <em>25%</em><br>sulla bolletta luce e gas</h1>
+    <p>Confrontiamo gratuitamente le offerte dei migliori fornitori del mercato libero. Un consulente RECOM ti ricontatta e trova la soluzione più conveniente per te — senza impegno.</p>
+    <div class="hero-badges">
+        <span class="badge gold">Servizio 100% gratuito</span>
+        <span class="badge">Nessun impegno</span>
+        <span class="badge">Risposta entro 24h</span>
+    </div>
+</section>
+
+<section class="form-section">
+    <div class="form-card">
+        <h2>Confronto offerte gratuito</h2>
+        <p class="subtitle">Lascia i tuoi dati, ti richiamiamo noi</p>
+
+        <div id="form-wrap">
+            <form id="lead-form">
+                <div class="form-fields">
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="lf-nome">Nome *</label>
+                            <input type="text" id="lf-nome" placeholder="Mario" required>
+                        </div>
+                        <div class="field">
+                            <label for="lf-cognome">Cognome *</label>
+                            <input type="text" id="lf-cognome" placeholder="Rossi" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="lf-email">Email *</label>
+                        <input type="email" id="lf-email" placeholder="mario.rossi@email.com" required>
+                    </div>
+                    <div class="field">
+                        <label for="lf-phone">Cellulare *</label>
+                        <input type="tel" id="lf-phone" placeholder="329 1234567" required>
+                    </div>
+
+                    <div class="privacy-box">
+                        <input type="checkbox" id="lf-privacy-recom" required>
+                        <label for="lf-privacy-recom">
+                            Ho letto e accetto l'<a href='/privacy' rel='noopener' target='_blank'>informativa privacy</a> di RECOM Group e acconsento al trattamento dei miei dati personali per essere ricontattato in merito alle offerte luce e gas. *
+                        </label>
+                    </div>
+                    <div class="privacy-box">
+                        <input type="checkbox" id="lf-privacy-sm" required>
+                        <label for="lf-privacy-sm">
+                            Dichiaro di aver letto e compreso l'<a href="https://www.supermoney.it/privacy/" target="_blank" rel="noopener">Informativa Privacy</a> relativa al trattamento dei miei dati personali per l'esecuzione dei servizi richiesti. *
+                        </label>
+                    </div>
+                    <div class="privacy-box">
+                        <input type="checkbox" id="lf-condizioni-sm" required>
+                        <label for="lf-condizioni-sm">
+                            Accetto i termini e le <a href="https://www.supermoney.it/termini-condizioni/" target="_blank" rel="noopener">condizioni generali</a> di utilizzo del servizio. *
+                        </label>
+                    </div>
+
+                    <div class="error-box" id="lf-error"></div>
+
+                    <button type="submit" class="submit-btn" id="lf-submit">
+                        Voglio essere contattato &rarr;
+                    </button>
+                    <p class="form-note">* Campi obbligatori. Servizio gratuito, nessun impegno.</p>
+                </div>
+            </form>
+        </div>
+
+        <div class="success-wrap" id="lead-success">
+            <div class="success-icon">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <h3>Richiesta inviata!</h3>
+            <p>Un nostro consulente ti contatterà al più presto per presentarti le migliori offerte disponibili nella tua zona.</p>
+        </div>
+    </div>
+</section>
+
+<section class="numbers">
+    <div class="numbers-inner">
+        <div>
+            <div class="num-val">+5.000</div>
+            <div class="num-label">clienti soddisfatti</div>
+        </div>
+        <div>
+            <div class="num-val">25%</div>
+            <div class="num-label">risparmio medio in bolletta</div>
+        </div>
+        <div>
+            <div class="num-val">100%</div>
+            <div class="num-label">gratuito e senza impegno</div>
+        </div>
+    </div>
+</section>
+
+<section class="benefits">
+    <div class="benefits-inner">
+        <h2 class="section-title">Perché scegliere RECOM</h2>
+        <p class="section-sub">Consulenti specializzati al tuo fianco per trovare l'offerta giusta</p>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </div>
+                <h3>Confronto multi-operatore</h3>
+                <p>Analizziamo le offerte di tutti i principali fornitori del mercato libero per trovare quella più conveniente per il tuo profilo di consumo.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                </div>
+                <h3>Risposta rapida</h3>
+                <p>Il consulente ti ricontatta entro 24 ore con una proposta personalizzata e il risparmio stimato sulla tua bolletta attuale.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <h3>Zero burocrazia</h3>
+                <p>Gestiamo noi tutta la pratica di switch. Nessun ufficio, nessuna coda. Il cambio non interrompe mai la fornitura.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="how">
+    <div class="how-inner">
+        <h2 class="section-title">Come funziona</h2>
+        <p class="section-sub" style="margin-bottom:48px;">4 semplici passi per risparmiare in bolletta</p>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-text">
+                    <h4>Lasci i tuoi dati</h4>
+                    <p>Compila il form con nome, email e numero di telefono. Il servizio e completamente gratuito e senza impegno.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-text">
+                    <h4>Ti chiamiamo noi</h4>
+                    <p>Un consulente RECOM ti contatta, raccoglie le informazioni sulla tua bolletta attuale e sui tuoi consumi annui.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-text">
+                    <h4>Confrontiamo le offerte</h4>
+                    <p>Analizziamo le offerte disponibili e ti presentiamo una stima concreta del risparmio annuo che puoi ottenere.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <div class="step-text">
+                    <h4>Attiviamo il contratto</h4>
+                    <p>Se sei soddisfatto, gestiamo tutto noi. Nessuna interruzione della fornitura, nessun tecnico in casa, nessun costo.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-bottom">
+    <h2>Confronto gratuito, senza impegno</h2>
+    <p>Compila il form qui sopra e un consulente RECOM ti ricontatterà entro 24 ore con le migliori offerte disponibili nella tua zona.</p>
+</section>
+
+<footer>
+    <div class="footer-logo">
+        <svg height="36" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(4,6)">
+                <polygon points="0,40 12,40 28,0 16,0" fill="#c13b2a"/>
+                <polygon points="14,40 24,40 40,0 30,0" fill="#d4a020"/>
+                <polygon points="0,48 40,48 40,42 0,42" fill="rgba(255,255,255,0.4)"/>
+            </g>
+            <text x="56" y="42" font-family="-apple-system,sans-serif" font-size="28" font-weight="800" fill="white" letter-spacing="1">RECOM</text>
+        </svg>
+    </div>
+    <p>&copy; <span id="yr">2026</span> RECOM &nbsp;|&nbsp; <a href='/privacy'>Privacy Policy</a></p>
+</footer>
+
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+document.getElementById('lead-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('lf-submit');
+    const errBox = document.getElementById('lf-error');
+    const nome = document.getElementById('lf-nome').value.trim();
+    const cognome = document.getElementById('lf-cognome').value.trim();
+    const email = document.getElementById('lf-email').value.trim();
+    const phone = document.getElementById('lf-phone').value.trim();
+    const privacyRecom = document.getElementById('lf-privacy-recom').checked;
+    const privacySm = document.getElementById('lf-privacy-sm').checked;
+    const condizioniSm = document.getElementById('lf-condizioni-sm').checked;
+
+    errBox.style.display = 'none';
+    if (!privacyRecom || !privacySm || !condizioniSm) {
+        errBox.textContent = 'Devi accettare tutte le informative e le condizioni per procedere.';
+        errBox.style.display = 'block';
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Invio in corso...';
+
+    try {
+        let ip = '0.0.0.0';
+        try { const r = await fetch('https://api.ipify.org?format=json'); ip = (await r.json()).ip || '0.0.0.0'; } catch {}
+
+        const [res] = await Promise.all([
+            fetch('/.netlify/functions/send-email', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ nome, cognome, telefono: phone, email, ip })
+            }),
+            fetch('/.netlify/functions/ea-lead', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    nome, cognome, email, telefono: phone, ip,
+                    urlPrivacy: window.location.href
+                })
+            })
+        ]);
+        if (!res.ok) throw new Error('Errore server');
+        document.getElementById('form-wrap').style.display = 'none';
+        document.getElementById('lead-success').style.display = 'block';
+    } catch (err) {
+        errBox.textContent = 'Si è verificato un errore. Riprova o scrivici su WhatsApp.';
+        errBox.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Voglio essere contattato \u2192';
+    }
+});
+</script>
+
+</body>
+</html>

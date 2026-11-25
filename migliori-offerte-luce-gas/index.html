@@ -440,21 +440,34 @@ if (leadForm) {
         btn.textContent = 'Invio in corso...';
 
         try {
-            const res = await fetch('/.netlify/functions/send-email', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    name: nome + ' ' + cognome,
-                    nome,
-                    cognome,
-                    email,
-                    phone,
-                    privacy: true,
-                    plan: 'Offerte Luce e Gas',
-                    subject: 'Richiesta offerte',
-                    message: 'Privacy MADE: ✅ | Privacy Supermoney: ✅ | Fonte: migliori-offerte-luce-gas'
+            let ip = '0.0.0.0';
+            try { const r = await fetch('https://api.ipify.org?format=json'); ip = (await r.json()).ip || '0.0.0.0'; } catch {}
+
+            const [res] = await Promise.all([
+                fetch('/.netlify/functions/send-email', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: nome + ' ' + cognome,
+                        nome,
+                        cognome,
+                        email,
+                        phone,
+                        privacy: true,
+                        plan: 'Offerte Luce e Gas',
+                        subject: 'Richiesta offerte',
+                        message: 'Privacy MADE: ✅ | Privacy Supermoney: ✅ | Condizioni SM: ✅ | Fonte: migliori-offerte-luce-gas'
+                    })
+                }),
+                fetch('/.netlify/functions/ea-lead', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        nome, cognome, email, telefono: phone, ip,
+                        urlPrivacy: window.location.href
+                    })
                 })
-            });
+            ]);
             if (!res.ok) throw new Error('Errore server');
             document.getElementById('lead-form-wrap').style.display = 'none';
             document.getElementById('lead-success').style.display = 'block';

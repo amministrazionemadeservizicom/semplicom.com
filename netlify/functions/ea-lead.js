@@ -32,6 +32,7 @@ exports.handler = async (event) => {
   const cognome = body.Cognome || body.cognome || '';
   const email = body.Email || body.email || '';
   const ip = body.IP || body.IP_remoto || body.ip || '0.0.0.0';
+  const urlPrivacy = body.urlPrivacy || 'https://semplicom.com';
 
   if (!telefono) {
     // Return 200 so Elementor doesn't show error
@@ -47,16 +48,15 @@ exports.handler = async (event) => {
   const payload = JSON.stringify({
     telefono: tel,
     ip,
-    urlPrivacy: 'https://energiautomatica.it/supermoney/',
+    urlPrivacy,
     tipoCliente: '6made4_lead',
     skipDeduplica: true,
     nome,
     cognome,
     email,
-    consensi: {
-      informativaPrivacy: { consenso: true },
-      condizioniGenerali: { consenso: true },
-      comunicazioniPreventivi: { consenso: true },
+    privacy: {
+      informativaPrivacy: { consenso: true, hash: null },
+      condizioniGenerali: { consenso: true, hash: null },
     },
   });
 

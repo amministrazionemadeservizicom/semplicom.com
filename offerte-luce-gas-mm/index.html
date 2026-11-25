@@ -190,7 +190,14 @@
                         <div style="background:#f9fafb;border-radius:10px;padding:14px;display:flex;align-items:flex-start;gap:10px;">
                             <input type="checkbox" id="lf-privacy-sm" required style="margin-top:3px;flex-shrink:0;accent-color:#1a56db;width:16px;height:16px;">
                             <label for="lf-privacy-sm" style="font-size:0.82rem;color:#374151;line-height:1.5;cursor:pointer;">
-                                Autorizzo la comunicazione dei miei dati a <strong>Supermoney</strong> per ricevere proposte commerciali personalizzate su energia e servizi correlati, in conformità alla loro <a href="https://www.supermoney.it/privacy/" target="_blank" rel="noopener" style="color:#1a56db;">informativa privacy</a>. *
+                                Dichiaro di aver letto e compreso l'<a href="https://www.supermoney.it/privacy/" target="_blank" rel="noopener" style="color:#1a56db;">Informativa Privacy</a> relativa al trattamento dei miei dati personali per l'esecuzione dei servizi richiesti. *
+                            </label>
+                        </div>
+
+                        <div style="background:#f9fafb;border-radius:10px;padding:14px;display:flex;align-items:flex-start;gap:10px;">
+                            <input type="checkbox" id="lf-condizioni-sm" required style="margin-top:3px;flex-shrink:0;accent-color:#1a56db;width:16px;height:16px;">
+                            <label for="lf-condizioni-sm" style="font-size:0.82rem;color:#374151;line-height:1.5;cursor:pointer;">
+                                Accetto i termini e le <a href="https://www.supermoney.it/termini-condizioni/" target="_blank" rel="noopener" style="color:#1a56db;">condizioni generali</a> di utilizzo del servizio. *
                             </label>
                         </div>
 
@@ -416,10 +423,11 @@ if (leadForm) {
         const phone = document.getElementById('lf-phone').value.trim();
         const privacyMade = document.getElementById('lf-privacy-made').checked;
         const privacySm = document.getElementById('lf-privacy-sm').checked;
+        const condizioniSm = document.getElementById('lf-condizioni-sm').checked;
 
         errBox.style.display = 'none';
-        if (!privacyMade || !privacySm) {
-            errBox.textContent = 'Devi accettare entrambe le informative privacy per procedere.';
+        if (!privacyMade || !privacySm || !condizioniSm) {
+            errBox.textContent = 'Devi accettare tutte le informative e le condizioni per procedere.';
             errBox.style.display = 'block';
             return;
         }
@@ -428,21 +436,34 @@ if (leadForm) {
         btn.textContent = 'Invio in corso...';
 
         try {
-            const res = await fetch('/.netlify/functions/send-email', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    name: nome + ' ' + cognome,
-                    nome,
-                    cognome,
-                    email,
-                    phone,
-                    privacy: true,
-                    plan: 'Offerte MM',
-                    subject: 'Richiesta offerte',
-                    message: 'Privacy MADE: ✅ | Privacy Supermoney: ✅ | Fonte: offerte-luce-gas-mm'
+            let ip = '0.0.0.0';
+            try { const r = await fetch('https://api.ipify.org?format=json'); ip = (await r.json()).ip || '0.0.0.0'; } catch {}
+
+            const [res] = await Promise.all([
+                fetch('/.netlify/functions/send-email', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: nome + ' ' + cognome,
+                        nome,
+                        cognome,
+                        email,
+                        phone,
+                        privacy: true,
+                        plan: 'Offerte MM',
+                        subject: 'Richiesta offerte',
+                        message: 'Privacy MADE: ✅ | Privacy Supermoney: ✅ | Condizioni SM: ✅ | Fonte: offerte-luce-gas-mm'
+                    })
+                }),
+                fetch('/.netlify/functions/ea-lead', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        nome, cognome, email, telefono: phone, ip,
+                        urlPrivacy: window.location.href
+                    })
                 })
-            });
+            ]);
             if (!res.ok) throw new Error('Errore server');
             document.getElementById('lead-form-wrap').style.display = 'none';
             document.getElementById('lead-success').style.display = 'block';

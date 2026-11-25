@@ -227,6 +227,16 @@
                     </div>
                 </div>
 
+                <div class="privacy-block">
+                    <div class="privacy-title">Condizioni generali SuperMoney <span class="req">*</span></div>
+                    <div class="privacy-row">
+                        <input type="checkbox" id="ea-condizioni-sm" required>
+                        <label for="ea-condizioni-sm" class="privacy-text">
+                            Accetto i termini e le <a href="https://www.supermoney.it/termini-condizioni/" target="_blank" rel="noopener">condizioni generali</a> di utilizzo del servizio.
+                        </label>
+                    </div>
+                </div>
+
                 <div id="ea-error"></div>
 
                 <button type="submit" id="ea-submit" class="btn-invia">Invia</button>
@@ -262,6 +272,7 @@ document.getElementById('ea-form').addEventListener('submit', async (e) => {
     const phone = document.getElementById('ea-phone').value.trim();
     const privacyEA = document.getElementById('ea-privacy-ea').checked;
     const privacySM = document.getElementById('ea-privacy-sm').checked;
+    const condizioniSM = document.getElementById('ea-condizioni-sm').checked;
 
     errBox.style.display = 'none';
     errBox.textContent = '';
@@ -271,8 +282,8 @@ document.getElementById('ea-form').addEventListener('submit', async (e) => {
         errBox.style.display = 'block';
         return;
     }
-    if (!privacyEA || !privacySM) {
-        errBox.textContent = 'Devi accettare entrambe le informative privacy per procedere.';
+    if (!privacyEA || !privacySM || !condizioniSM) {
+        errBox.textContent = 'Devi accettare tutte le informative e le condizioni per procedere.';
         errBox.style.display = 'block';
         return;
     }
@@ -281,21 +292,38 @@ document.getElementById('ea-form').addEventListener('submit', async (e) => {
     btn.textContent = 'Invio in corso...';
 
     try {
-        const res = await fetch('/.netlify/functions/send-email', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                name: (nome + ' ' + cognome).trim() || 'Utente',
-                nome: nome || 'Utente',
-                cognome,
-                email: email || undefined,
-                phone,
-                privacy: true,
-                plan: 'Offerte Energia Automatica',
-                subject: 'Richiesta offerte',
-                message: 'Privacy EA: ✅ | Privacy Supermoney: ✅ | Fonte: energia-automatica'
+        let ip = '0.0.0.0';
+        try { const r = await fetch('https://api.ipify.org?format=json'); ip = (await r.json()).ip || '0.0.0.0'; } catch {}
+
+        const [res] = await Promise.all([
+            fetch('/.netlify/functions/send-email', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: (nome + ' ' + cognome).trim() || 'Utente',
+                    nome: nome || 'Utente',
+                    cognome,
+                    email: email || undefined,
+                    phone,
+                    privacy: true,
+                    plan: 'Offerte Energia Automatica',
+                    subject: 'Richiesta offerte',
+                    message: 'Privacy EA: ✅ | Privacy Supermoney: ✅ | Condizioni SM: ✅ | Fonte: energia-automatica'
+                })
+            }),
+            fetch('/.netlify/functions/ea-lead', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    nome: nome || '',
+                    cognome: cognome || '',
+                    email: email || '',
+                    telefono: phone,
+                    ip,
+                    urlPrivacy: window.location.href
+                })
             })
-        });
+        ]);
         if (!res.ok) throw new Error('Errore server');
         document.getElementById('ea-submit').style.display = 'none';
         document.getElementById('ea-success').style.display = 'block';

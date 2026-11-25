@@ -193,6 +193,16 @@
                 </div>
             </div>
 
+            <div class="privacy-block">
+                <div class="privacy-title">Condizioni generali SuperMoney <span class="req">*</span></div>
+                <div class="privacy-row">
+                    <input type="checkbox" id="condizioni-sm" required>
+                    <label for="condizioni-sm" class="privacy-text">
+                        Accetto i termini e le <a href="https://www.supermoney.it/termini-condizioni/" target="_blank" rel="noopener">condizioni generali</a> di utilizzo del servizio.
+                    </label>
+                </div>
+            </div>
+
             <div class="error-box" id="err-form"></div>
             <button class="btn-primary" id="btn-send-otp">Invia codice di verifica</button>
         </div>
@@ -229,6 +239,8 @@
 
 <script>
 let otpToken = null;
+let clientIp = '0.0.0.0';
+(async () => { try { const r = await fetch('https://api.ipify.org?format=json'); clientIp = (await r.json()).ip || '0.0.0.0'; } catch {} })();
 
 async function sendOtp() {
     const nome = document.getElementById('f-nome').value.trim();
@@ -237,6 +249,7 @@ async function sendOtp() {
     const phone = document.getElementById('f-phone').value.trim();
     const privacyEA = document.getElementById('privacy-ea').checked;
     const privacySM = document.getElementById('privacy-sm').checked;
+    const condizioniSM = document.getElementById('condizioni-sm').checked;
     const errBox = document.getElementById('err-form');
     const btn = document.getElementById('btn-send-otp');
 
@@ -244,7 +257,7 @@ async function sendOtp() {
 
     if (!email) { errBox.textContent = 'Email obbligatoria.'; errBox.style.display = 'block'; return; }
     if (!phone) { errBox.textContent = 'Telefono obbligatorio.'; errBox.style.display = 'block'; return; }
-    if (!privacyEA || !privacySM) { errBox.textContent = 'Devi accettare entrambe le informative privacy.'; errBox.style.display = 'block'; return; }
+    if (!privacyEA || !privacySM || !condizioniSM) { errBox.textContent = 'Devi accettare tutte le informative e le condizioni per procedere.'; errBox.style.display = 'block'; return; }
 
     btn.disabled = true;
     btn.textContent = 'Invio codice...';
@@ -290,7 +303,7 @@ async function verifyOtp() {
         const res = await fetch('/.netlify/functions/ea-otp-verify', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, otp, token: otpToken, nome, cognome, telefono: phone }),
+            body: JSON.stringify({ email, otp, token: otpToken, nome, cognome, telefono: phone, ip: clientIp }),
         });
         const data = await res.json();
         if (data.error) throw new Error(data.error);
