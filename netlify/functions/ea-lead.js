@@ -54,9 +54,10 @@ exports.handler = async (event) => {
     nome,
     cognome,
     email,
-    privacy: {
-      informativaPrivacy: { consenso: true, hash: null },
-      condizioniGenerali: { consenso: true, hash: null },
+    consensi: {
+      informativaPrivacy: { consenso: true },
+      condizioniGenerali: { consenso: true },
+      comunicazioniPreventivi: { consenso: true },
     },
   });
 
